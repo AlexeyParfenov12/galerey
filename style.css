@@ -1,0 +1,50 @@
+.section-galerey {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  justify-content: stretch;
+  align-content: stretch;
+  overflow: auto; /* прокрутка остаётся доступной */
+
+  /* Скрыть полосы прокрутки, но сохранить прокрутку для пользователя */
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
+  gap: 20px;
+  cursor: grab;     /* Иконка "руки" */
+  user-select: none; /* Запрещаем выделение текста при перетаскивании */
+}
+
+/* Сброс отступов и запрет прокрутки у body, чтобы прокрутка была только в контейнере */
+html, body {
+  height: 99%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Для WebKit-браузеров скрываем сам ползунок */
+.section-galerey::-webkit-scrollbar {
+  display: none;
+}
+
+.images {
+  overflow: unset;
+  max-width: 500px;
+}
+
+body::before {
+  content: "";
+  position: fixed; /* Фиксирует слой относительно окна браузера */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Создаем градиент от прозрачного центра к темным краям */
+  box-shadow: 0px 0px 286px 140px rgba(0, 0, 0) inset;
+  /* Важно: клики должны проходить сквозь этот слой */
+  pointer-events: none;
+  z-index: 9999;
+}
